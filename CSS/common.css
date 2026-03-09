@@ -1,0 +1,672 @@
+    body { background:#111; color:#fff; font-family: sans-serif; margin:0; padding:0; }
+        section {
+            padding:60px 20px;
+            text-align:center;
+            background:#111;
+        }
+
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; }
+        .fade-up { opacity: 0; transform: translateY(20px); animation: fadeUp 1s ease forwards; }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        h1, h2 { margin-bottom:20px; }
+        .btn {
+            padding:14px 28px;
+            border-radius:10px;
+            font-weight:600;
+            display:inline-block;
+            margin:6px;
+            cursor:pointer;
+            transition:0.2s;
+            min-width:200px; /* ボタンの大きさを統一 */
+            text-align:center;
+        }
+        .btn-primary { 
+            background:#0a84ff; color:#fff; box-shadow:0 0 0px #0a84ff; transition:0.3s;
+            text-decoration: none;
+            }
+        .btn-primary:hover { background:#0a84ff; box-shadow:0 0 12px #0a84ff, 0 0 24px #0a84ff; }
+        .btn-outline { 
+            border:2px solid #0a84ff; color:#0a84ff;
+            box-shadow:0 0 0px #0a84ff;
+            text-decoration: none;}
+        .btn-outline:hover { background:#0a84ff33; box-shadow:0 0 12px #0a84ff, 0 0 24px #0a84ff; }
+        .hero-img { width:100%; max-width:380px; margin:0 auto 24px; border-radius:12px; background:#333; height:180px; }
+        .compare-wrap {
+            display:flex;
+            justify-content:center;
+            gap:32px; /* 画像の間隔を広めに調整 */
+            flex-wrap:wrap;
+            margin-top:32px; /* 余白も増やす */
+        }
+        .compare-box {
+            width:260px;
+            height:140px;
+            background:#444;
+            border-radius:12px;
+            position:relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow:hidden;
+            transition:0.4s;
+            cursor: pointer;
+        }
+        .compare-box:focus { outline: 3px solid rgba(10,132,255,0.12); outline-offset: 4px; }
+
+        .compare-box img {
+            max-width:100%;
+            max-height:100%;
+            border-radius:8px;
+        }
+
+        .hero-img {
+            max-width:360px;
+            height:180px;
+            background-color: #000;
+            background-size: cover;
+            background-position: left center;
+            background-repeat: no-repeat;
+        }
+
+        .hover-img {
+            max-width:100%;
+            max-height:100%;
+            border-radius:8px;
+            background: #444;
+        }
+
+        .compare-box::before {
+            content:"";
+            position:absolute;
+            top:-50%;
+            left:-50%;
+            width:200%;
+            height:200%;
+            background:radial-gradient(circle, rgba(0,150,255,0.6) 0%, rgba(0,150,255,0) 60%);
+            transform:scale(0);
+            opacity:0;
+            transition:0.5s ease-out;
+        }
+        .compare-box:hover::before {
+            transform:scale(1);
+            opacity:1;
+        }
+        .compare-box:hover {
+            box-shadow:0 0 16px #0a84ff, 0 0 32px #0a84ff;
+        }
+        .card-wrap { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; margin-top:20px; }
+        .card { background:#222; padding:20px; border-radius:12px; width:80%; max-width:260px; }
+        footer { padding:50px 20px; border-top:1px solid #333; text-align:center; }
+        .sns-icons i {
+            font-size:28px;
+            margin:0 10px;
+            color:#bbb;
+            transition:0.3s;
+        }
+        .sns-icons i:hover {
+            transform:scale(1.25);
+            text-shadow:0 0 12px #fff, 0 0 20px #fff;
+        }
+
+        .hero-img {
+            max-width:480px;
+            height:240px;
+            background-image: url('../img/ML2FV.png');
+            background-size: cover;
+            background-position: left center;
+            background-repeat: no-repeat;
+        }
+    @media (min-width:768px){
+        section { padding:80px 40px; }
+        .hero-img {
+            max-width:480px;
+            height:240px;
+            background-image: url('../img/ML2FV.png');
+            background-size: cover;
+            background-position: left center;
+            background-repeat: no-repeat;
+        }    .card { width:260px; }
+        .compare-box { width:320px; height:160px; }
+        }
+    @keyframes pulseGlow {0%{box-shadow:0 0 0px #0a84ff;}50%{box-shadow:0 0 18px #0a84ff;}100%{box-shadow:0 0 0px #0a84ff;}}
+    .btn-primary:hover{animation:pulseGlow 1.4s infinite;}
+
+    /* 光の走査ライン */
+    .compare-box::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(0,150,255,0.4),transparent);opacity:0;transition:0.4s;}
+    .compare-box:hover::after{left:150%;opacity:1;}
+
+    /* ハンバーガー */
+    .hamburger{display:none; cursor:pointer; font-size:28px; color:#fff;}
+    /* SPでハンバーガーを画面右上に固定し、SPナビと重なっても常に同位置にする */
+    @media(max-width:768px){
+        .hamburger{
+            display:block;
+            position:fixed;
+            top:18px;
+            right:18px;
+            z-index:10001; /* .sp-nav は 9999 のため上に表示 */
+            margin:0;
+        }
+        nav{display:none;}
+        nav.active{display:block;}
+    }
+
+    /* reveal遅延 */
+    .reveal:nth-child(1){transition-delay:0.1s;} .reveal:nth-child(2){transition-delay:0.2s;} .reveal:nth-child(3){transition-delay:0.3s;} .reveal:nth-child(4){transition-delay:0.4s;}
+
+    /* カードアイコンアニメ */
+    .card i{transition:0.3s;display:block;font-size:32px;margin-bottom:10px;}
+    .card:hover i{transform:translateY(-6px) scale(1.15);color:#0a84ff;text-shadow:0 0 12px #0a84ff;}
+    /* 下層セクション背景グラデーション */
+        section:nth-of-type(n+2) {
+        background: linear-gradient(180deg, #0a0a0a 0%, #111 40%, #0a0f1a 100%);
+        }
+    .reveal { opacity:0; transform:translateY(40px); transition:0.8s ease-out; }
+
+/* card の下に表示される説明パネル */
+    .card-wrap .card { position: relative; margin: 120px 8px; }
+    .card-wrap .card .card-panel {
+        display: none;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: calc(100% + 10px);
+        min-width: 220px;
+        max-width: 280px;
+        background: rgba(0,0,0,0.85);
+        color: #fff;
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+        font-size: 0.95rem;
+        z-index: 50;
+    }
+    .card-wrap .card:hover .card-panel { display: block; }
+    @media (max-width: 768px) {
+        .card-wrap { display:block; }
+        .card-wrap .card .card-panel { position: static; transform:none; margin-top:8px; }
+    }
+    /* reveal active領域の設定 */
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+        padding: 40px;
+    }
+    
+    .card-panel {
+        border:1px solid #0a84ff;
+        border-radius:8px;
+        box-shadow:0 0 18px #0a84ff, inset 0 0 10px rgba(10,132,255,0.15);
+        transition:box-shadow .25s ease, transform .2s ease;
+        padding:12px;
+    }
+
+    .btn-primary {
+        margin-top:14px;
+    }
+
+        /* ============================
+    店舗検索 結果UI
+    ============================ */
+    .store-results{
+    margin: 14px auto 0;
+    max-width: 900px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+
+    /* 初期は非表示（ボタン押下で表示） */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, opacity .25s ease;
+    }
+
+    .store-results.is-open{
+    max-height: 2400px; /* ざっくり大きめ。件数増えてもOK */
+    opacity: 1;
+    }
+
+    .store-card{
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(10,132,255,0.35);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    text-align: left;
+    }
+
+    .store-card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(10,132,255,0.75);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.5);
+    }
+
+    .store-thumb{
+    height: 140px;
+    background: #222;
+    }
+
+    .store-thumb img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    }
+
+    .store-body{ padding: 14px 14px 16px; }
+
+    .store-name{
+    font-weight: 800;
+    font-size: 1.02rem;
+    margin: 0 0 8px;
+    line-height: 1.35;
+    }
+
+    .store-meta{
+    font-size: 0.92rem;
+    color: #cfcfcf;
+    display: grid;
+    gap: 6px;
+    }
+
+    .store-meta a{
+    color: #7fb7ff;
+    text-decoration: underline;
+    word-break: break-all;
+    }
+
+    .store-actions{
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    }
+
+    .store-actions .btn{
+    min-width: auto;
+    padding: 10px 14px;
+    border-radius: 10px;
+    }
+
+    .Footer-rink {
+        margin-bottom:16px;
+        text-decoration:underline;
+        color:#bbb;
+    }
+
+    #booth-search {
+        position: relative;
+        align-items: center;
+    
+    }
+    /* .reveal が active のときに #booth-search を中央揃えにする */
+    .reveal.active #booth-search {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 16px auto;
+        max-width: 900px;
+        width: 100%;
+        text-align: center;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+/* ============================
+    SP ハンバーガーメニュー
+============================ */
+
+    /* ナビ本体（初期は非表示） */
+    .sp-nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: linear-gradient(to bottom, #000000 0%, #001a33 40%, #000000 100%);
+        backdrop-filter: blur(4px);
+        padding: 80px 20px;
+        transition: right 0.35s ease;
+        z-index: 9999;
+        box-shadow:0 0 25px rgba(10, 132, 255, 0.35),inset 0 0 20px rgba(10, 132, 255, 0.1);
+    }
+
+
+    .sp-nav.active {
+    right: 0;
+    }
+
+    /* リストスタイル */
+    .sp-nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .sp-nav ul li {
+        margin-bottom: 22px;
+    }
+
+    .sp-nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: 600;
+        padding: 10px 6px;
+        display: block;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+        transition: 0.25s;
+    }
+
+    .sp-nav ul li a i {
+        margin-right: 10px;
+        font-size: 1.2rem;
+        color: #0a84ff;
+        width: 22px;
+        text-align: center;
+}
+
+
+    .sp-nav ul li a:hover {
+        color: #0a84ff;
+        text-shadow: 0 0 10px #0a84ff;
+    }
+
+
+    /* SP限定で表示 */
+    @media (min-width: 769px) {
+    .sp-nav { display:none; }
+    }
+
+
+    footer {
+        padding: 60px 20px;
+        background: #000;
+        border-top: 1px solid #222;
+        text-align: center;
+    }
+    .footer-inner {
+        max-width: 800px;
+        margin: auto;
+    }
+    .sns-icons {
+        margin-bottom: 24px;
+    }
+    .sns-icons i {
+        margin: 0 12px;
+        font-size: 26px;
+        color: #ccc;
+        transition: 0.25s ease;
+    }
+    .sns-icons i:hover {
+        color: #fff;
+        transform: scale(1.15);
+    }
+    .footer-links {
+        margin-bottom: 28px;
+    }
+    .footer-links a {
+        display: inline-block;
+        margin: 6px;
+        color: #bbb;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: 0.25s;
+    }
+    .footer-links a:hover {
+        color: #fff;
+    }
+    .footer-cta:hover {
+        background: #fff;
+        color: #000;
+    }
+    footer p.copyright {
+        margin-top: 30px;
+        color: #666;
+        font-size: 0.85rem;
+    }
+    .sns-icon-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: #111;
+        border: 1px solid #222;
+        border-radius: 50%;
+        margin: 0 10px;
+        transition: 0.25s ease;
+    }
+    .sns-icon-circle i {
+        font-size: 20px;
+        color: #ccc;
+        transition: 0.25s ease;
+    }
+    .sns-icon-circle:hover i {
+        color: #fff;
+    }
+    .sns-icon-circle:hover {
+        transform: scale(1.12);
+    }
+
+    .footer-sub-links {
+        margin: 20px 0 10px;
+    }
+    .footer-sub-links a {
+        display: inline-block;
+        margin: 4px 10px;
+        font-size: 0.85rem;
+        color: #777;
+        text-decoration: none;
+    }
+    .footer-sub-links a:hover {
+        color: #fff;
+    }
+
+    @media (max-width: 600px) {
+        .sns-icons {
+        margin-bottom: 32px;
+        }
+        footer {
+        padding: 70px 24px;
+        }
+        .footer-links a,
+        .footer-sub-links a {
+        margin: 8px 12px;
+        font-size: 0.95rem;
+        }
+        .sns-icon-circle {
+        width: 44px;
+        height: 44px;
+        margin: 0 12px;
+        }
+    }
+    /* ============================
+    店舗検索 結果UI（PC:3列 / SP:1列＋詳しく見る）
+    ============================ */
+
+    /* ▼ 検索ボタンのズレ対策（中央寄せ） */
+    #booth-search .btn.btn-primary,
+    #booth-search .btn-primary{
+    display: block;
+    margin: 18px auto 0;
+    max-width: 260px;
+    width: 100%;
+    }
+
+    /* ▼ 結果全体（開閉） */
+    .store-results{
+    margin: 16px auto 0;
+    max-width: 1000px;
+    width: 100%;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, opacity .25s ease;
+    }
+    .store-results.is-open{
+    max-height: 5000px;
+    opacity: 1;
+    }
+
+    /* ▼ PC/タブレット：カードグリッド（最大3列） */
+    /* PC〜タブレット：3列固定、SPのみ1列 */
+    .store-grid{
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* ✅ SPだけ1列 */
+    @media (max-width: 640px){
+    .store-grid{ grid-template-columns: 1fr; }
+    }
+
+    /* カード内テキストが極端に折れないように */
+    .store-name{
+    word-break: normal;
+    overflow-wrap: anywhere; /* 長い文字列だけ折る */
+    }
+
+    /* URLだけは折ってOK */
+    .store-meta a{
+    overflow-wrap: anywhere;
+    }
+
+    .store-card {
+        width: 100%; /* カードの幅を100%に設定 */
+        height: auto; /* 高さは自動調整 */
+        }
+
+    .reveal.active .store-card {
+        width: 100%; /* reveal active時のカード幅を100%に設定 */
+        }
+    @media (max-width: 980px){
+    .store-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px){
+    .store-grid{ grid-template-columns: 1fr; }
+    }
+
+    /* ▼ カード */
+    .store-card{
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(10,132,255,0.35);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    text-align: left;
+    }
+    .store-card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(10,132,255,0.75);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.5);
+    }
+    .store-thumb{ height: 140px; background:#222; }
+    .store-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .store-body{ padding: 14px 14px 16px; }
+    .store-name{ font-weight:800; font-size:1.02rem; margin:0 0 8px; line-height:1.35; }
+    .store-meta{ font-size:0.92rem; color:#cfcfcf; display:grid; gap:6px; }
+    .store-meta a{ color:#7fb7ff; text-decoration:underline; word-break:break-all; }
+    .store-actions{ margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; }
+    .store-actions .btn{ min-width:auto; padding:10px 14px; border-radius:10px; }
+
+    /* ▼ SP：残り店舗を「詳しく見る」でリスト表示 */
+    .store-more{
+    margin-top: 12px;
+    text-align: center;
+    }
+    .store-more button{
+    margin: 0 auto;
+    max-width: 260px;
+    width: 100%;
+    }
+    .store-list{
+    margin-top: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.35);
+    }
+    .store-list a{
+    display: block;
+    padding: 12px 14px;
+    color: #e9f2ff;
+    text-decoration: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .store-list a:first-child{ border-top: none; }
+    .store-list small{ display:block; color:#b7c3d1; margin-top:4px; }
+    /* ============================
+    体験ブース検索：検索欄レイアウト調整
+    ============================ */
+
+    /* PC / タブレット：横並び */
+    @media (min-width: 641px){
+    .booth-search-form{
+        max-width: 400px;          /* ← 右画像くらいの横幅 */
+        margin: 20px auto;
+        grid-template-columns: 1fr 1fr; /* 2カラム */
+        column-gap: 24px;
+        row-gap: 8px;
+        text-align: left;
+    }
+
+    /* ラベルとセレクトを縦セットで扱う */
+    .booth-search-form label{
+        grid-column: span 1;
+        margin-top: 0;
+        font-size: 0.9rem;
+    }
+
+    .booth-search-form select{
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 6px;
+    }
+
+    /* 検索ボタンは横幅いっぱいで下に配置 */
+    #booth-search-btn{
+        grid-column: 1 / -1; /* 2列分使う */
+        max-width: 320px;
+        width: 100%;
+        margin: 18px auto 0;
+    }
+    }
+
+    @media (max-width: 640px){
+    .booth-search-form{
+        max-width: 300px;
+        margin: 20px auto;
+
+        display: block;              /* ← gridをやめる */
+        text-align: left;            /* ← ラベルが自然に見える */
+    }
+
+    .booth-search-form label{
+        display: block;
+        margin-top: 12px;
+    }
+
+    .booth-search-form select{
+        width: 100%;
+        height: 40px;
+        border-radius: 8px;
+        margin-top: 6px;
+    }
+
+    #booth-search-btn{
+        display: block;
+        width: 100%;
+        margin: 18px auto 0;
+    }
+    }
+
